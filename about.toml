@@ -1,0 +1,21 @@
+# cargo-about config for THIRD_PARTY_LICENSES.html.
+# Generate with: cargo about generate about.hbs -o THIRD_PARTY_LICENSES.html
+# For crates with a choice of licenses, the first match in this list is used.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Unicode-3.0",
+    "Zlib",
+    "BSL-1.0",
+    "ISC",
+    "CC0-1.0",
+    "MPL-2.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+]
+
+# Skip unpublished crates, i.e. cellglass itself, which has no license field yet.
+private = { ignore = true }
+
+# Only the dependencies built into the shipped Windows binary.
+targets = ["x86_64-pc-windows-msvc"]

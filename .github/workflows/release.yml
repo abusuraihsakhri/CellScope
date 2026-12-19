@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    uses: ./.github/workflows/linux.yml
+  release:
+    needs: linux
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check the tag matches Cargo.toml
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} does not match Cargo.toml version $version"
+          }
+
+      - name: Test
+        run: cargo test --release
+
+      - name: Build x64
+        run: cargo build --release --locked --bin cellglass
+
+      # windows-latest ships the MSVC ARM64 tools; tests only run on x64.
+      - name: Build ARM64
+        run: |
+          rustup target add aarch64-pc-windows-msvc
+          cargo build --release --locked --target aarch64-pc-windows-msvc --bin cellglass
+
+      - name: Third-party licenses
+        shell: pwsh
+        run: |
+          cargo install cargo-about --version 0.9.3 --locked --features cli
+          New-Item -ItemType Directory -Force dist/CellScope | Out-Null
+          cargo about generate --locked about.hbs -o dist/CellScope/THIRD_PARTY_LICENSES.html
+          if ((Get-Item dist/CellScope/THIRD_PARTY_LICENSES.html).Length -lt 10000) { throw "THIRD_PARTY_LICENSES.html looks empty" }
+
+      - name: Package
+        shell: pwsh
+        run: |
+          function Write-Sha256($file) {
+            $hash = (Get-FileHash "dist/$file" -Algorithm SHA256).Hash.ToLower()
+            "$hash  $file" | Out-File -Encoding ascii -NoNewline "dist/$file.sha256"
+          }
+          Copy-Item Resources/Credits.txt, README.md dist/CellScope/
+          # The installer and the ARM64 zip reuse these files, so stage ARM64 in its own folder.
+          New-Item -ItemType Directory -Force dist/arm64/CellScope | Out-Null
+          Copy-Item dist/CellScope/* dist/arm64/CellScope/
+          Copy-Item target/release/cellglass.exe dist/CellScope/CellScope.exe
+          Copy-Item target/aarch64-pc-windows-msvc/release/cellglass.exe dist/arm64/CellScope/CellScope.exe
+          # Windows' bsdtar writes zip files; Compress-Archive takes minutes on a 55 MB exe.
+          tar -a -c -f dist/CellScope-windows-x64.zip -C dist CellScope
+          tar -a -c -f dist/CellScope-windows-arm64.zip -C dist/arm64 CellScope
+          Write-Sha256 CellScope-windows-x64.zip
+          Write-Sha256 CellScope-windows-arm64.zip
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$PWD\dist\CellScope" "/O$PWD\dist" installer\cellglass.iss
+          if ($LASTEXITCODE -ne 0) { throw "iscc failed with exit code $LASTEXITCODE" }
+          $hash = (Get-FileHash dist/CellScope-setup-x64.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  CellScope-setup-x64.exe" | Out-File -Encoding ascii -NoNewline dist/CellScope-setup-x64.exe.sha256
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-installer
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem dist -File | Where-Object { $_.Name -match '^CellScope-(windows-(x64|arm64)\.zip|setup-x64\.exe|linux-amd64\.deb)(\.sha256)?$' } | ForEach-Object { $_.FullName }
+          if ($files.Count -ne 8) { throw "Expected 8 release files, found $($files.Count)" }
+          gh release create "${{ github.ref_name }}" @files --title "CellScope ${{ github.ref_name }} for Windows and Linux" --generate-notes

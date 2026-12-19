@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>CellScope for Windows and Linux · Single-cell atlas viewer</title>
+<meta content="Explore H5AD and Zarr datasets locally on Windows and Linux. View the heart atlas, compare gene expression and inspect Windows and Mac benchmark results." name="description"/>
+<link href="https://abusuraihsakhri.github.io/CellScope/" rel="canonical"/>
+<meta content="CellScope for Windows and Linux" property="og:title"/>
+<meta content="Explore single-cell atlases locally with a GPU-accelerated Windows viewer." property="og:description"/>
+<meta content="https://abusuraihsakhri.github.io/CellScope/cellscope-workspace.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta name="theme-color" content="#f8fafc"><link rel="icon" href="cellscope.png">
+  <script id="theme-bootstrap">
+    (() => {
+      let theme = "light";
+      try {
+        const stored = localStorage.getItem("cellscope-theme");
+        if (stored === "dark" || stored === "light") theme = stored;
+      } catch { /* Storage may be blocked; light remains the fallback. */ }
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", theme === "dark" ? "#111210" : "#f8fafc");
+    })();
+  </script>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap navbar">
+      <a class="brand" href="./" aria-label="CellScope home">
+        <img src="cellscope.png" alt="" width="30" height="30">
+        <span>CellScope</span>
+        <span class="brand-subtitle">Single-cell viewer</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="repo-link" href="https://github.com/__REPO__">GitHub ↗</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeLabel">Light</span>
+        </button>
+        <details class="mobile-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">
+            <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
+            <a href="#workspace">Workspace</a>
+            <a href="#shortcuts">Shortcuts</a>
+            <a href="#download">Download</a>
+            <a href="https://github.com/__REPO__">GitHub ↗</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+<div class="hero-copy">
+<div class="kicker">Single-cell atlas viewer · Windows and Linux</div>
+<h1>Explore cell types.<br><em>Compare genes.</em></h1>
+<p class="hero-lede">Open H5AD and Zarr datasets on your computer. See where a gene is expressed, select a group of cells and export the selection for analysis.</p>
+<div class="actions"><a class="btn primary" href="#download">Get CellScope ↓</a><a class="btn" href="https://github.com/__REPO__/blob/main/Docs/Guide.md">User guide ↗</a></div>
+<p class="meta">Offline heart atlas · 486,134 cells and nuclei</p></div>
+<figure class="showcase hero-media"><div class="showcase-top"><strong>CELLSCOPE / UMAP</strong><span>Adult human heart</span></div>
+<a href="cellscope-workspace.png"><img class="shot" src="cellscope-workspace.png" alt="CellScope on Windows showing the heart UMAP, atlas library and cell type counts. Open full size."></a>
+<figcaption>Windows workspace · Cell type annotations</figcaption></figure>
+<div class="hero-facts"><div><span>Platforms</span><strong>Windows · Linux</strong></div><div><span>File formats</span><strong>H5AD · Zarr v2 and v3</strong></div><div><span>Public catalog</span><strong>52 datasets · CZ CELLxGENE</strong></div></div></div>
+<section id="features"><div class="section-head"><span class="section-label">01 / Capabilities</span><div><h2>From an atlas to a selection.</h2><p>Start with a local file or browse a public collection.</p></div></div>
+<div class="feature-grid"><article class="feature"><h3>Local files</h3><p>Open H5AD files or Zarr folders directly. Local data stays on your computer.</p></article>
+<article class="feature"><h3>Public collections</h3><p>Preview a map before downloading the full expression matrix. Resume a full download from the last saved block.</p></article>
+<article class="feature"><h3>Gene search</h3><p>Search by gene name and color cells by expression. The bundled heart preview includes 24 genes.</p></article>
+<article class="feature"><h3>Side-by-side views</h3><p>Pin a cell-type view and compare it with gene expression on the same map.</p></article>
+<article class="feature"><h3>Cell selection</h3><p>Draw a rectangle or a lasso around a population. Filter by group or numeric range.</p></article>
+<article class="feature"><h3>Export</h3><p>Save the current plot as a PNG or export selected cells as a CSV for further analysis.</p></article>
+</div></section><section id="compare"><div class="section-head"><span class="section-label">02 / Comparison</span><div><h2>Ten million points.</h2><p>Median time in milliseconds. Lower is better. Both Windows runs used a Ryzen 7 6800HS and RTX 3060 Laptop GPU. The Mac figures come from a separate M4 Max system running Metal.</p></div></div>
+<div class="comparison-wrap"><table class="compare-table"><thead><tr><th scope="col">Operation</th><th scope="col">Windows baseline</th><th scope="col">Windows optimized</th><th scope="col">Mac reference</th></tr></thead>
+<tbody>
+<tr><th scope="row">Lasso, 256 edges</th><td data-label="Windows baseline">136.710</td><td data-label="Windows optimized">9.108</td><td data-label="Mac reference">4.25</td></tr>
+<tr><th scope="row">Nearest point</th><td data-label="Windows baseline">12.237</td><td data-label="Windows optimized">1.933</td><td data-label="Mac reference">0.607</td></tr>
+<tr><th scope="row">Rectangle</th><td data-label="Windows baseline">18.354</td><td data-label="Windows optimized">2.666</td><td data-label="Mac reference">0.835</td></tr>
+<tr><th scope="row">Repeated frame, 1920 × 1440</th><td data-label="Windows baseline">5.711</td><td data-label="Windows optimized">1.453</td><td data-label="Mac reference">1.09</td></tr>
+</tbody></table></div><p class="compare-note">Measurements predate the CellScope UI update. The optimized Windows build reduced repeated frame time while the first frame took longer, rising from 90.046 to 297.493 ms in single observations. Hardware and timing boundaries differ across platforms. Linux performance has not been measured.</p><div class="actions"><a href="https://github.com/__REPO__/blob/main/benchmarks/WINDOWS_PERFORMANCE.md">Methods and raw results</a><a href="https://github.com/arshamg/cellglass/blob/2581c408c0b3da45ec09e572ef5c5b996718e5d0/Docs/Performance.md">Mac measurements</a></div></section><section id="workspace"><div class="section-head"><span class="section-label">03 / Workspace</span><div><h2>Three views of the same heart.</h2><p>Switch between cell types, TTN expression and the first three principal components.</p></div></div>
+<div aria-label="Heart atlas views" class="views" role="group">
+<button aria-pressed="true" class="btn" data-alt="Adult heart cells grouped by cell type in UMAP space" data-image="heart-cell-types.png">Cell types</button>
+<button aria-pressed="false" class="btn" data-alt="TTN expression in the heart atlas" data-image="heart-ttn.png">TTN</button>
+<button aria-pressed="false" class="btn" data-alt="Heart atlas projected onto three principal components" data-image="heart-pca3d.png">3D PCA</button>
+</div><figure class="workspace"><img alt="Adult heart cells grouped by cell type in UMAP space" id="map" src="heart-cell-types.png"/><figcaption aria-live="polite">Adult heart cells grouped by cell type in UMAP space</figcaption></figure></section><section id="start"><div class="section-head"><span class="section-label">04 / Start here</span><div><h2>Find TTN in the heart atlas.</h2><p>The built-in preview opens offline.</p></div></div>
+<div class="workflow"><div><span class="step">01</span><h3>Open</h3><p>Launch CellScope and choose the adult heart atlas.</p></div><div><span class="step">02</span><h3>Pin</h3><p>Press Ctrl+D to keep the cell-type map visible.</p></div><div><span class="step">03</span><h3>Compare</h3><p>Press Ctrl+F, type TTN and select it to display expression alongside cell types.</p></div></div></section><section id="shortcuts"><div class="section-head"><span class="section-label">05 / Keyboard</span><div><h2>Workspace shortcuts.</h2><p>Use these commands in the desktop app.</p></div></div>
+<div class="shortcut-grid"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+O</kbd></td><td>Open H5AD</td></tr><tr><td><kbd>Ctrl+B</kbd></td><td>Browse catalog</td></tr><tr><td><kbd>Ctrl+F</kbd></td><td>Find gene</td></tr><tr><td><kbd>Ctrl+D</kbd></td><td>Compare views</td></tr></tbody></table><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+0</kbd></td><td>Fit map</td></tr><tr><td><kbd>Shift + drag</kbd></td><td>Rectangle selection</td></tr><tr><td><kbd>Alt + drag</kbd></td><td>Lasso selection</td></tr><tr><td><kbd>Ctrl+L</kbd></td><td>Toggle group labels</td></tr></tbody></table></div></section><section id="download"><div class="section-head"><span class="section-label">06 / Release</span><div><h2>Get CellScope.</h2><p>Choose your platform. Build instructions are available while packages are being prepared.</p></div></div>
+<div class="download-grid"><article class="platform"><div class="platform-head"><h3>Windows</h3><span class="platform-tag">x64 · ARM64</span></div><p>Windows 11 · x64 installer or portable ZIP</p><div class="download-links" id="windows"><a href="https://github.com/__REPO__#build-from-source">Build from source ↗</a></div></article><article class="platform"><div class="platform-head"><h3>Linux</h3><span class="platform-tag">x86_64</span></div><p>Debian 12 or Ubuntu 22.04 and newer · DEB installer</p><div class="download-links" id="linux"><a href="https://github.com/__REPO__#build-from-source">Build from source ↗</a></div></article></div>
+<p class="note">This page checks GitHub for published packages. <a href="https://github.com/__REPO__/releases">All releases ↗</a></p></section>
+<footer class="footer"><span>CellScope · Based on <a href="https://github.com/arshamg/cellglass">Cellglass by arshamg</a></span><span>Heart data adapted from <a href="https://doi.org/10.1038/s41586-020-2797-4">Litviňuková et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/__REPO__/blob/main/Resources/Credits.txt">Credits</a></span></footer></main>
+<script src="site.js"></script></body></html>

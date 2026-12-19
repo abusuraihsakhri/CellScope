@@ -1,0 +1,2 @@
+# Renderer and kernel entry points take buffers plus dimensions; wrapping them in structs adds no value.
+too-many-arguments-threshold = 9

@@ -1,0 +1,6 @@
+target/
+/Cellglass.exe
+__pycache__/
+*.pyc
+/dist/
+/CellScope.exe

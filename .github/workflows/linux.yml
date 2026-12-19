@@ -1,0 +1,47 @@
+name: Linux installer
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "installer/**", "Cargo.*", "build.rs", "Resources/**", ".github/workflows/linux.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Linux graphics and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev pkg-config libwayland-dev libxkbcommon-dev libvulkan1 mesa-vulkan-drivers xvfb xauth desktop-file-utils
+      - name: Test and build
+        run: |
+          cargo test --locked --release --lib
+          cargo build --locked --release --bin cellglass
+      - name: Assemble package
+        run: |
+          cargo install cargo-about --version 0.9.3 --locked --features cli
+          cargo about generate --locked --target x86_64-unknown-linux-gnu about.hbs -o target/linux-licenses.html
+          python3 installer/package_linux.py target/release/cellglass target/linux-licenses.html
+      - name: Check package and launch the installed application
+        run: |
+          cd dist
+          sha256sum -c CellScope-linux-amd64.deb.sha256
+          dpkg-deb --info CellScope-linux-amd64.deb
+          sudo apt-get install -y --no-install-recommends ./CellScope-linux-amd64.deb
+          desktop-file-validate /usr/share/applications/cellscope.desktop
+          timeout 90s xvfb-run -a cellscope --bench-startup "$RUNNER_TEMP/first-frame.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["cells"] == 486134 and d["adapter"]' "$RUNNER_TEMP/first-frame.json"
+          sudo apt-get remove -y cellscope
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-installer
+          path: dist/CellScope-linux-amd64.deb*
+          if-no-files-found: error

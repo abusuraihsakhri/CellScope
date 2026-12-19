@@ -1,0 +1,306 @@
+{
+  "cold_startup": {
+    "adapter": {
+      "backend": "Vulkan",
+      "device_type": "DiscreteGpu",
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU"
+    },
+    "exe_main_to_first_frame": {
+      "max_ms": 890.99,
+      "median_ms": 805.391,
+      "min_ms": 774.262,
+      "n": 5,
+      "p95_ms": 890.99
+    }
+  },
+  "gpu": {
+    "high_performance": {
+      "adapter_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "available": true,
+      "backend": "Vulkan",
+      "device_type": "DiscreteGpu",
+      "heart_pca3d_1920x1440": {
+        "max_ms": 1.879,
+        "median_ms": 1.157,
+        "min_ms": 1.104,
+        "n": 40,
+        "p95_ms": 1.643
+      },
+      "heart_ttn_2pass_1920x1440": {
+        "max_ms": 2.166,
+        "median_ms": 1.453,
+        "min_ms": 1.301,
+        "n": 40,
+        "p95_ms": 1.969
+      },
+      "heart_umap_1920x1440": {
+        "max_ms": 1.34,
+        "median_ms": 1.039,
+        "min_ms": 0.843,
+        "n": 40,
+        "p95_ms": 1.121
+      },
+      "heart_umap_first_ms": 3.667,
+      "label": "high_performance",
+      "scales": [
+        {
+          "cells": 100000,
+          "continuous_pan_1744x1384": null,
+          "first_frame_ms": 0.727,
+          "frame_1920x1440": {
+            "max_ms": 0.455,
+            "median_ms": 0.39,
+            "min_ms": 0.349,
+            "n": 40,
+            "p95_ms": 0.436
+          }
+        },
+        {
+          "cells": 1000000,
+          "continuous_pan_1744x1384": {
+            "force_rebuild": {
+              "max_ms": 1.1,
+              "median_ms": 0.795,
+              "min_ms": 0.728,
+              "n": 120,
+              "p95_ms": 1.037
+            },
+            "pan": {
+              "max_ms": 0.906,
+              "median_ms": 0.353,
+              "min_ms": 0.328,
+              "n": 120,
+              "p95_ms": 0.611
+            },
+            "reuses_of_120": 118
+          },
+          "first_frame_ms": 3.388,
+          "frame_1920x1440": {
+            "max_ms": 1.153,
+            "median_ms": 1.001,
+            "min_ms": 0.467,
+            "n": 40,
+            "p95_ms": 1.103
+          }
+        },
+        {
+          "cells": 2282447,
+          "continuous_pan_1744x1384": {
+            "force_rebuild": {
+              "max_ms": 1.455,
+              "median_ms": 1.162,
+              "min_ms": 1.11,
+              "n": 120,
+              "p95_ms": 1.214
+            },
+            "pan": {
+              "max_ms": 1.132,
+              "median_ms": 0.36,
+              "min_ms": 0.346,
+              "n": 120,
+              "p95_ms": 0.461
+            },
+            "reuses_of_120": 118
+          },
+          "first_frame_ms": 8.05,
+          "frame_1920x1440": {
+            "max_ms": 2.265,
+            "median_ms": 1.742,
+            "min_ms": 0.511,
+            "n": 40,
+            "p95_ms": 2.146
+          }
+        },
+        {
+          "cells": 10000000,
+          "continuous_pan_1744x1384": {
+            "force_rebuild": {
+              "max_ms": 4.946,
+              "median_ms": 3.926,
+              "min_ms": 3.711,
+              "n": 120,
+              "p95_ms": 4.617
+            },
+            "pan": {
+              "max_ms": 4.588,
+              "median_ms": 0.493,
+              "min_ms": 0.453,
+              "n": 120,
+              "p95_ms": 0.694
+            },
+            "reuses_of_120": 118
+          },
+          "first_frame_ms": 90.046,
+          "frame_1920x1440": {
+            "max_ms": 6.905,
+            "median_ms": 5.711,
+            "min_ms": 0.677,
+            "n": 40,
+            "p95_ms": 6.626
+          }
+        }
+      ]
+    }
+  },
+  "readers": {
+    "heart_disk_streaming_h5ad": {
+      "cells": 486134,
+      "first_gene_ttn": {
+        "max_ms": 9.382,
+        "median_ms": 8.555,
+        "min_ms": 8.321,
+        "n": 7,
+        "p95_ms": 9.382
+      },
+      "map_load": {
+        "max_ms": 28.776,
+        "median_ms": 27.757,
+        "min_ms": 27.212,
+        "n": 7,
+        "p95_ms": 28.776
+      },
+      "repeat_gene_cached": {
+        "max_ms": 0.002,
+        "median_ms": 0.002,
+        "min_ms": 0.001,
+        "n": 7,
+        "p95_ms": 0.002
+      }
+    },
+    "heart_embedded_h5ad": {
+      "cells": 486134,
+      "custom_scatter_row_vs_ttn": {
+        "max_ms": 3.176,
+        "median_ms": 2.945,
+        "min_ms": 2.806,
+        "n": 7,
+        "p95_ms": 3.176
+      },
+      "first_gene_ttn": {
+        "max_ms": 8.949,
+        "median_ms": 8.283,
+        "min_ms": 7.731,
+        "n": 7,
+        "p95_ms": 8.949
+      },
+      "heatmap_8_genes": {
+        "max_ms": 56.014,
+        "median_ms": 52.12,
+        "min_ms": 50.792,
+        "n": 7,
+        "p95_ms": 56.014
+      },
+      "map_load": {
+        "max_ms": 22.589,
+        "median_ms": 21.852,
+        "min_ms": 21.553,
+        "n": 7,
+        "p95_ms": 22.589
+      },
+      "pca_3d": {
+        "max_ms": 29.646,
+        "median_ms": 26.756,
+        "min_ms": 25.221,
+        "n": 7,
+        "p95_ms": 29.646
+      },
+      "repeat_gene_cached": {
+        "max_ms": 0.002,
+        "median_ms": 0.002,
+        "min_ms": 0.002,
+        "n": 7,
+        "p95_ms": 0.002
+      }
+    },
+    "heart_zarr_v2": {
+      "cells": 486134,
+      "map_load": {
+        "max_ms": 24.29,
+        "median_ms": 23.711,
+        "min_ms": 23.396,
+        "n": 7,
+        "p95_ms": 24.29
+      }
+    },
+    "synth_1m_zarr_v2": {
+      "cells": 1000000,
+      "map_load": {
+        "max_ms": 41.275,
+        "median_ms": 37.686,
+        "min_ms": 37.306,
+        "n": 7,
+        "p95_ms": 41.275
+      }
+    }
+  },
+  "selection_and_search": {
+    "lasso_256_edge_10m": {
+      "max_ms": 150.522,
+      "median_ms": 136.71,
+      "min_ms": 130.36,
+      "n": 7,
+      "p95_ms": 150.522
+    },
+    "pick_point_10m": {
+      "max_ms": 17.615,
+      "median_ms": 12.237,
+      "min_ms": 11.693,
+      "n": 10,
+      "p95_ms": 17.615
+    },
+    "rectangle": [
+      {
+        "cells": 100000,
+        "dataset": "100k",
+        "rect": {
+          "max_ms": 0.299,
+          "median_ms": 0.212,
+          "min_ms": 0.206,
+          "n": 10,
+          "p95_ms": 0.299
+        }
+      },
+      {
+        "cells": 486134,
+        "dataset": "486k_heart",
+        "rect": {
+          "max_ms": 0.963,
+          "median_ms": 0.904,
+          "min_ms": 0.885,
+          "n": 10,
+          "p95_ms": 0.963
+        }
+      },
+      {
+        "cells": 1000000,
+        "dataset": "1M",
+        "rect": {
+          "max_ms": 1.984,
+          "median_ms": 1.855,
+          "min_ms": 1.835,
+          "n": 10,
+          "p95_ms": 1.984
+        }
+      },
+      {
+        "cells": 10000000,
+        "dataset": "10M",
+        "rect": {
+          "max_ms": 19.138,
+          "median_ms": 18.354,
+          "min_ms": 18.292,
+          "n": 10,
+          "p95_ms": 19.138
+        }
+      }
+    ],
+    "search_32383_features_300q": {
+      "max_ms": 1.235,
+      "median_ms": 0.389,
+      "min_ms": 0.2,
+      "n": 300,
+      "p95_ms": 0.927
+    }
+  },
+  "suite": "cellglass-win-bench"
+}

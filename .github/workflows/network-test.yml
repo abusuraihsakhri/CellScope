@@ -1,0 +1,18 @@
+name: Network test
+
+# Downloads real data from CZ CELLxGENE, so it runs on a schedule
+# instead of on every push.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  cellxgene:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: CZ CELLxGENE download test
+        run: cargo test --release -- --ignored real_cz_cellxgene

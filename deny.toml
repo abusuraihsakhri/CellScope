@@ -1,0 +1,53 @@
+# cargo-deny configuration. Run locally with `cargo deny check`.
+# https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+# The app ships for Windows only, so platform-specific crates for other
+# targets don't count.
+targets = ["x86_64-pc-windows-msvc"]
+
+[advisories]
+# Vulnerabilities always fail the check in this schema version.
+# Unmaintained crates are reported for direct dependencies only; the
+# wgpu/egui tree pulls in several we can't replace ourselves.
+unmaintained = "workspace"
+yanked = "warn"
+ignore = []
+
+[licenses]
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    # Weak file-level copyleft. Only option-ext (via directories -> dirs-sys)
+    # uses it, unmodified, so there are no source-sharing obligations.
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.8
+exceptions = [
+    # egui's bundled default fonts (Hack, Ubuntu, Noto Emoji).
+    { crate = "epaint_default_fonts", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+]
+
+# The app crate has `publish = false` and no license yet, so skip it.
+[licenses.private]
+ignore = true
+
+[bans]
+# wgpu and egui pull in duplicate versions of several crates.
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

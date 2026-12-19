@@ -1,0 +1,19 @@
+Cellglass · Public data credits
+
+Heart.h5ad is a viewer excerpt of Cells of the adult human heart.
+Litviňuková, M., Talavera-López, C., Maatz, H. et al. Nature 588,
+466–472 (2020). https://doi.org/10.1038/s41586-020-2797-4
+HCA project https://explore.data.humancellatlas.org/projects/ad98d3cd-26fb-4ee3-99c9-8a2ab085e737
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Curated and distributed by CZ CELLxGENE Discover.
+https://cellxgene.cziscience.com/collections/b52eb423-5d0d-4645-b217-e1c6d38b2e72
+https://datasets.cellxgene.cziscience.com/49312f8c-a75a-4672-9c8a-9078acd35bdb.h5ad
+
+Adaptation: all 486,134 cells/nuclei, the published two-dimensional UMAP,
+first three PCA axes, selected annotation fields and 24 columns of X in CSC
+storage. The preview uses sequential IDs. It contains no original row labels.
+The app does not imply endorsement by the authors, HCA or CZI.
+
+Other datasets in the catalog remain hosted by the publisher. Each download
+has a link to the collection and publication in Dataset Details.
+
