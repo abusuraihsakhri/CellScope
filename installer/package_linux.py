@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import tarfile
 
@@ -14,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def archive(files: dict[str, tuple[bytes, int]]) -> bytes:
     out = io.BytesIO()
     with tarfile.open(fileobj=out, mode="w:xz", format=tarfile.USTAR_FORMAT, preset=3) as tar:
+        # dpkg unpacks members in order and requires parent directories first.
+        directories = {parent for name in files for parent in PurePosixPath(name).parents}
+        for directory in sorted(directories, key=lambda p: (len(p.parts), str(p))):
+            if directory == PurePosixPath("."):
+                continue
+            info = tarfile.TarInfo(f"./{directory}/")
+            info.type = tarfile.DIRTYPE
+            info.mode = 0o755
+            info.uname = info.gname = "root"
+            tar.addfile(info)
         for path, (content, mode) in files.items():
             info = tarfile.TarInfo("./" + path)
             info.size = len(content)
