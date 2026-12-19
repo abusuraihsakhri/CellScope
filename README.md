@@ -33,7 +33,7 @@ The Cargo target retains its original name. Packaged Windows builds use `CellSco
 Install stable Rust, a Vulkan-capable driver, and an X11 or Wayland desktop. On Ubuntu or Debian run
 
 ~~~sh
-sudo apt install build-essential pkg-config libssl-dev libxkbcommon-dev libwayland-dev libvulkan1
+sudo apt install build-essential pkg-config libssl-dev libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libvulkan1 libx11-xcb1 libxcursor1 libxi6 libxrandr2
 cargo build --release --locked --bin cellglass
 ./target/release/cellglass
 ~~~
