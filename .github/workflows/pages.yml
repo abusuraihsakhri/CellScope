@@ -29,7 +29,7 @@ jobs:
           cp site/index.html site/site.css site/site.js site/cellscope.png _site/
           cp Docs/*.png _site/
           sed -i "s#__REPO__#${{ github.repository }}#g" _site/index.html
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
