@@ -17,7 +17,9 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets --release -- -D warnings
       - name: Tests
-        run: cargo test --release
+        # Keep the two native GPU tests from initializing adapters concurrently.
+        # Serial output also identifies the active test if the Windows driver exits.
+        run: cargo test --release --locked -- --test-threads=1
 
   deny:
     runs-on: ubuntu-latest

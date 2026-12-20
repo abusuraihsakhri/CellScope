@@ -29,7 +29,9 @@ jobs:
           "APP_VERSION=$version" >> $env:GITHUB_ENV
 
       - name: Test
-        run: cargo test --release
+        # Keep the two native GPU tests from initializing adapters concurrently.
+        # Serial output also identifies the active test if the Windows driver exits.
+        run: cargo test --release --locked -- --test-threads=1
 
       - name: Build x64
         run: cargo build --release --locked --bin cellglass
