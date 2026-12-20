@@ -5,13 +5,12 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   linux:
     uses: ./.github/workflows/linux.yml
-  release:
-    needs: linux
+  windows:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,9 +21,12 @@ jobs:
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches.Groups[1].Value
-          if ("v$version" -ne "${{ github.ref_name }}") {
-            throw "Tag ${{ github.ref_name }} does not match Cargo.toml version $version"
+          # A zero patch version may be released as vMAJOR.MINOR.
+          $short = $version -replace '^(\d+\.\d+)\.0$', '$1'
+          if ($env:GITHUB_REF_NAME -cnotin @("v$version", "v$short")) {
+            throw "Tag $env:GITHUB_REF_NAME does not match Cargo.toml version $version"
           }
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
 
       - name: Test
         run: cargo test --release
@@ -68,23 +70,48 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: |
-          $version = "${{ github.ref_name }}".TrimStart("v")
+          $version = $env:APP_VERSION
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
           if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path -LiteralPath $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "Inno Setup installation failed" }
+          }
           & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$PWD\dist\CellScope" "/O$PWD\dist" installer\cellglass.iss
           if ($LASTEXITCODE -ne 0) { throw "iscc failed with exit code $LASTEXITCODE" }
           $hash = (Get-FileHash dist/CellScope-setup-x64.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  CellScope-setup-x64.exe" | Out-File -Encoding ascii -NoNewline dist/CellScope-setup-x64.exe.sha256
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-packages
+          path: |
+            dist/CellScope-windows-*.zip*
+            dist/CellScope-setup-x64.exe*
+          if-no-files-found: error
+
+  publish:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
       - uses: actions/download-artifact@v4
         with:
-          name: linux-installer
+          merge-multiple: true
           path: dist
-      - name: Publish release
+      - name: Verify checksums and publish
+        working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: pwsh
         run: |
-          $files = Get-ChildItem dist -File | Where-Object { $_.Name -match '^CellScope-(windows-(x64|arm64)\.zip|setup-x64\.exe|linux-amd64\.deb)(\.sha256)?$' } | ForEach-Object { $_.FullName }
-          if ($files.Count -ne 8) { throw "Expected 8 release files, found $($files.Count)" }
-          gh release create "${{ github.ref_name }}" @files --title "CellScope ${{ github.ref_name }} for Windows and Linux" --generate-notes
+          set -euo pipefail
+          files=()
+          for package in CellScope-windows-x64.zip CellScope-windows-arm64.zip CellScope-setup-x64.exe CellScope-linux-amd64.deb; do
+            test -s "$package"
+            sha256sum --check "$package.sha256"
+            files+=("$package" "$package.sha256")
+          done
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "CellScope $GITHUB_REF_NAME for Windows and Linux" \
+            --notes "Windows x64 users can choose the installer or portable ZIP. Windows ARM64 users should use the ARM64 ZIP. For Debian or Ubuntu on x86-64, install the .deb package. SHA-256 checksums are included for all four downloads."
