@@ -40,7 +40,7 @@ jobs:
           timeout 90s xvfb-run -a cellscope --bench-startup "$RUNNER_TEMP/first-frame.json"
           python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["cells"] == 486134 and d["adapter"]' "$RUNNER_TEMP/first-frame.json"
           sudo apt-get remove -y cellscope
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux-installer
           path: dist/CellScope-linux-amd64.deb*

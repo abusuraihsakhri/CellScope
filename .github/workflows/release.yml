@@ -82,7 +82,7 @@ jobs:
           $hash = (Get-FileHash dist/CellScope-setup-x64.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  CellScope-setup-x64.exe" | Out-File -Encoding ascii -NoNewline dist/CellScope-setup-x64.exe.sha256
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-packages
           path: |
