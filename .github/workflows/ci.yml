@@ -15,7 +15,7 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - name: Clippy
-        run: cargo clippy --all-targets --release -- -D warnings
+        run: cargo clippy --locked --all-targets --release -- -D warnings
       - name: Tests
         # Keep the two native GPU tests from initializing adapters concurrently.
         # Serial output also identifies the active test if the Windows driver exits.

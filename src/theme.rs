@@ -169,7 +169,6 @@ pub fn apply_visuals(ctx: &egui::Context, light: bool) -> Ink {
     v.panel_fill = ink.panel;
     v.window_fill = ink.rail;
     v.extreme_bg_color = ink.bg;
-    v.code_bg_color = ink.surface;
     v.window_stroke = Stroke::new(1.0, ink.hairline);
     v.window_corner_radius = CornerRadius::same(6);
     v.menu_corner_radius = CornerRadius::same(4);
