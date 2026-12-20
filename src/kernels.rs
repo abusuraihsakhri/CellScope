@@ -39,7 +39,7 @@ pub fn bounds_2d(xy: &[f32]) -> Bounds {
         .par_chunks(2 * 16_384)
         .map(|chunk| {
             let mut b = init;
-            for p in chunk.chunks_exact(2) {
+            for p in chunk.as_chunks::<2>().0 {
                 let (x, y) = (p[0], p[1]);
                 if x.is_finite() && y.is_finite() {
                     b.0 = b.0.min(x);

@@ -24,7 +24,7 @@
         ?.setAttribute("content", theme === "dark" ? "#111210" : "#f8fafc");
     })();
   </script>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +70,7 @@
 <div class="kicker">Single-cell atlas viewer · Windows and Linux</div>
 <h1>Explore cell types.<br><em>Compare genes.</em></h1>
 <p class="hero-lede">Open H5AD and Zarr datasets on your computer. See where a gene is expressed, select a group of cells and export the selection for analysis.</p>
-<div class="actions"><a class="btn primary" href="#download">Get CellScope ↓</a><a class="btn" href="https://github.com/__REPO__/blob/main/Docs/Guide.md">User guide ↗</a></div>
+<div class="actions"><a class="btn primary" href="https://github.com/__REPO__/releases/latest/download/CellScope-setup-x64.exe">Windows .exe ↓</a><a class="btn" href="https://github.com/__REPO__/releases/latest/download/CellScope-linux-amd64.deb">Linux .deb ↓</a><a class="btn" href="https://github.com/__REPO__/blob/main/Docs/Guide.md">User guide ↗</a></div>
 <p class="meta">Offline heart atlas · 486,134 cells and nuclei</p></div>
 <figure class="showcase hero-media"><div class="showcase-top"><strong>CELLSCOPE / UMAP</strong><span>Adult human heart</span></div>
 <a href="cellscope-workspace.png"><img class="shot" src="cellscope-workspace.png" alt="CellScope on Windows showing the heart UMAP, atlas library and cell type counts. Open full size."></a>
@@ -97,8 +97,25 @@
 <button aria-pressed="false" class="btn" data-alt="Heart atlas projected onto three principal components" data-image="heart-pca3d.png">3D PCA</button>
 </div><figure class="workspace"><img alt="Adult heart cells grouped by cell type in UMAP space" id="map" src="heart-cell-types.png"/><figcaption aria-live="polite">Adult heart cells grouped by cell type in UMAP space</figcaption></figure></section><section id="start"><div class="section-head"><span class="section-label">04 / Start here</span><div><h2>Find TTN in the heart atlas.</h2><p>The built-in preview opens offline.</p></div></div>
 <div class="workflow"><div><span class="step">01</span><h3>Open</h3><p>Launch CellScope and choose the adult heart atlas.</p></div><div><span class="step">02</span><h3>Pin</h3><p>Press Ctrl+D to keep the cell-type map visible.</p></div><div><span class="step">03</span><h3>Compare</h3><p>Press Ctrl+F, type TTN and select it to display expression alongside cell types.</p></div></div></section><section id="shortcuts"><div class="section-head"><span class="section-label">05 / Keyboard</span><div><h2>Workspace shortcuts.</h2><p>Use these commands in the desktop app.</p></div></div>
-<div class="shortcut-grid"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+O</kbd></td><td>Open H5AD</td></tr><tr><td><kbd>Ctrl+B</kbd></td><td>Browse catalog</td></tr><tr><td><kbd>Ctrl+F</kbd></td><td>Find gene</td></tr><tr><td><kbd>Ctrl+D</kbd></td><td>Compare views</td></tr></tbody></table><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+0</kbd></td><td>Fit map</td></tr><tr><td><kbd>Shift + drag</kbd></td><td>Rectangle selection</td></tr><tr><td><kbd>Alt + drag</kbd></td><td>Lasso selection</td></tr><tr><td><kbd>Ctrl+L</kbd></td><td>Toggle group labels</td></tr></tbody></table></div></section><section id="download"><div class="section-head"><span class="section-label">06 / Release</span><div><h2>Get CellScope.</h2><p>Choose your platform. Build instructions are available while packages are being prepared.</p></div></div>
-<div class="download-grid"><article class="platform"><div class="platform-head"><h3>Windows</h3><span class="platform-tag">x64 · ARM64</span></div><p>Windows 11 · x64 installer or portable ZIP</p><div class="download-links" id="windows"><a href="https://github.com/__REPO__#build-from-source">Build from source ↗</a></div></article><article class="platform"><div class="platform-head"><h3>Linux</h3><span class="platform-tag">x86_64</span></div><p>Debian 12 or Ubuntu 22.04 and newer · DEB installer</p><div class="download-links" id="linux"><a href="https://github.com/__REPO__#build-from-source">Build from source ↗</a></div></article></div>
-<p class="note">This page checks GitHub for published packages. <a href="https://github.com/__REPO__/releases">All releases ↗</a></p></section>
+<div class="shortcut-grid"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+O</kbd></td><td>Open H5AD</td></tr><tr><td><kbd>Ctrl+B</kbd></td><td>Browse catalog</td></tr><tr><td><kbd>Ctrl+F</kbd></td><td>Find gene</td></tr><tr><td><kbd>Ctrl+D</kbd></td><td>Compare views</td></tr></tbody></table><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Ctrl+0</kbd></td><td>Fit map</td></tr><tr><td><kbd>Shift + drag</kbd></td><td>Rectangle selection</td></tr><tr><td><kbd>Alt + drag</kbd></td><td>Lasso selection</td></tr><tr><td><kbd>Ctrl+L</kbd></td><td>Toggle group labels</td></tr></tbody></table></div></section><section id="download"><div class="section-head"><span class="section-label">06 / Release</span><div><h2>Get CellScope.</h2><p>Download the installer for your computer or choose a portable Windows ZIP.</p></div></div>
+<div class="download-grid">
+  <article class="platform">
+    <div class="platform-head"><h3>Windows</h3><span class="platform-tag">x64 · ARM64</span></div>
+    <p>For most Windows 11 PCs, use the x64 installer. Portable versions run from an extracted folder.</p>
+    <div class="download-links" id="windows">
+      <a href="https://github.com/__REPO__/releases/latest/download/CellScope-setup-x64.exe">Download installer · x64 .exe ↓</a>
+      <a href="https://github.com/__REPO__/releases/latest/download/CellScope-windows-x64.zip">Portable · x64 .zip ↓</a>
+      <a href="https://github.com/__REPO__/releases/latest/download/CellScope-windows-arm64.zip">Portable · ARM64 .zip ↓</a>
+    </div>
+  </article>
+  <article class="platform">
+    <div class="platform-head"><h3>Linux</h3><span class="platform-tag">x86_64</span></div>
+    <p>For Debian 12 or Ubuntu 22.04 and newer on Intel and AMD desktops.</p>
+    <div class="download-links" id="linux">
+      <a href="https://github.com/__REPO__/releases/latest/download/CellScope-linux-amd64.deb">Download installer · amd64 .deb ↓</a>
+    </div>
+  </article>
+</div>
+<p class="note"><a href="https://github.com/__REPO__/releases/latest">Release notes and SHA-256 checksums ↗</a></p></section>
 <footer class="footer"><span>CellScope · Based on <a href="https://github.com/arshamg/cellglass">Cellglass by arshamg</a></span><span>Heart data adapted from <a href="https://doi.org/10.1038/s41586-020-2797-4">Litviňuková et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/__REPO__/blob/main/Resources/Credits.txt">Credits</a></span></footer></main>
-<script src="site.js"></script></body></html>
+<script src="site.js?v=1"></script></body></html>

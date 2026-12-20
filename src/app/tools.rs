@@ -1,5 +1,5 @@
 use eframe::egui::{
-    self, Button, FontFamily, FontId, Response, RichText, Ui, WidgetInfo, WidgetType,
+    self, Button, FontFamily, FontId, Response, RichText, Ui, WidgetInfo, Role,
 };
 
 // Segoe Fluent / MDL2 assets. Keep text available even on machines without these fonts.
@@ -61,7 +61,7 @@ impl Icon {
                 .selected(selected)
                 .frame_when_inactive(selected),
         );
-        response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, response.enabled(), label));
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, response.enabled(), label));
         response.on_hover_text(tip)
     }
 
@@ -78,7 +78,7 @@ impl Icon {
         }
         let (response, _) =
             egui::containers::menu::MenuButton::from_button(button).ui(ui, contents);
-        response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, label));
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, label));
         response.on_hover_text(label);
     }
 }

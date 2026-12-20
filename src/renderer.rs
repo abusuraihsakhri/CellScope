@@ -589,13 +589,17 @@ impl CellGpuState {
             });
             let _ = device.poll(wgpu::PollType::wait_indefinitely());
             if rx.recv().ok().and_then(|r| r.ok()).is_some() {
-                let data = slice.get_mapped_range();
-                let t0 = u64::from_le_bytes(data[0..8].try_into().unwrap());
-                let t1 = u64::from_le_bytes(data[8..16].try_into().unwrap());
-                drop(data);
+                let elapsed = match slice.get_mapped_range() {
+                    Ok(data) => {
+                        let t0 = u64::from_le_bytes(data[0..8].try_into().unwrap());
+                        let t1 = u64::from_le_bytes(data[8..16].try_into().unwrap());
+                        let period = queue.get_timestamp_period() as f64;
+                        Some((t1.saturating_sub(t0) as f64) * period / 1_000_000.0)
+                    }
+                    Err(_) => None,
+                };
                 read_buf.unmap();
-                let period = queue.get_timestamp_period() as f64;
-                Some((t1.saturating_sub(t0) as f64) * period / 1_000_000.0)
+                elapsed
             } else {
                 None
             }
@@ -708,7 +712,7 @@ impl CellGpuState {
         });
         let _ = device.poll(wgpu::PollType::wait_indefinitely());
         rx.recv().unwrap().unwrap();
-        let mapped = slice.get_mapped_range();
+        let mapped = slice.get_mapped_range().expect("GPU verification readback range failed");
         let mut out = vec![0u8; (w * h * 4) as usize];
         for y in 0..h as usize {
             out[y * (w * 4) as usize..(y + 1) * (w * 4) as usize]
@@ -1389,7 +1393,9 @@ impl CellGpuState {
             .map_err(|e| GlassError::new(e.to_string()))?
             .map_err(|e| GlassError::new(format!("GPU readback failed: {e}")))?;
 
-        let mapped = slice.get_mapped_range();
+        let mapped = slice
+            .get_mapped_range()
+            .map_err(|e| GlassError::new(format!("GPU readback range failed: {e:?}")))?;
         let is_bgra = matches!(
             self.format,
             wgpu::TextureFormat::Bgra8Unorm | wgpu::TextureFormat::Bgra8UnormSrgb

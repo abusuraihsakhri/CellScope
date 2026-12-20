@@ -545,21 +545,15 @@ impl ZarrStore {
             match format {
                 NumberFormat::Float => {
                     let b = (node.fill as f32).to_le_bytes();
-                    for slot in out.chunks_exact_mut(4) {
-                        slot.copy_from_slice(&b);
-                    }
+                    out.as_chunks_mut::<4>().0.fill(b);
                 }
                 NumberFormat::Int32 => {
                     let b = (node.fill as i32).to_le_bytes();
-                    for slot in out.chunks_exact_mut(4) {
-                        slot.copy_from_slice(&b);
-                    }
+                    out.as_chunks_mut::<4>().0.fill(b);
                 }
                 NumberFormat::Int64 => {
                     let b = (node.fill as i64).to_le_bytes();
-                    for slot in out.chunks_exact_mut(8) {
-                        slot.copy_from_slice(&b);
-                    }
+                    out.as_chunks_mut::<8>().0.fill(b);
                 }
             }
         }

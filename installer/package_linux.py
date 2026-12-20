@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import tarfile
 
@@ -14,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def archive(files: dict[str, tuple[bytes, int]]) -> bytes:
     out = io.BytesIO()
     with tarfile.open(fileobj=out, mode="w:xz", format=tarfile.USTAR_FORMAT, preset=3) as tar:
+        # dpkg unpacks members in order and requires parent directories first.
+        directories = {parent for name in files for parent in PurePosixPath(name).parents}
+        for directory in sorted(directories, key=lambda p: (len(p.parts), str(p))):
+            if directory == PurePosixPath("."):
+                continue
+            info = tarfile.TarInfo(f"./{directory}/")
+            info.type = tarfile.DIRTYPE
+            info.mode = 0o755
+            info.uname = info.gname = "root"
+            tar.addfile(info)
         for path, (content, mode) in files.items():
             info = tarfile.TarInfo("./" + path)
             info.size = len(content)
@@ -65,8 +75,8 @@ Priority: optional
 Maintainer: CellScope maintainers <abusuraihsakhri@users.noreply.github.com>
 Homepage: https://github.com/abusuraihsakhri/CellScope
 Installed-Size: {sum((len(v[0]) + 1023) // 1024 for v in files.values())}
-Depends: libc6 (>= 2.35), libgcc-s1, libssl3 | libssl3t64, ca-certificates, libxkbcommon0, libwayland-client0, libx11-6, libxcb1, libvulkan1
-Recommends: xdg-desktop-portal, xdg-utils, libxkbcommon-x11-0, libx11-xcb1, libxcursor1, libxi6, libxrandr2
+Depends: libc6 (>= 2.35), libgcc-s1, libssl3 | libssl3t64, ca-certificates, libxkbcommon0, libwayland-client0, libx11-6, libxcb1, libvulkan1, libxkbcommon-x11-0, libx11-xcb1, libxcursor1, libxi6, libxrandr2, libxinerama1, libxfixes3, libxext6, libxrender1, libegl1
+Recommends: xdg-desktop-portal, xdg-utils
 Description: Desktop viewer for single-cell expression data
  Explore H5AD and Zarr datasets and export plots and cell selections.
 """

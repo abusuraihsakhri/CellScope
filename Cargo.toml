@@ -27,11 +27,11 @@ open = "5.4"
 directories = "6.0"
 
 [target.'cfg(target_os = "windows")'.dependencies]
-# Force dx12 + vulkan on Windows so wgpu always has a hardware backend.
-wgpu = { version = "29", features = ["dx12", "vulkan"] }
+# Match eframe's wgpu major version so DX12/Vulkan features apply to the renderer.
+wgpu = { version = "30", features = ["dx12", "vulkan"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-eframe = { version = "0.35", default-features = false, features = ["x11", "wayland"] }
+eframe = { version = "0.38", default-features = false, features = ["x11", "wayland"] }
 
 [profile.release]
 opt-level = 3

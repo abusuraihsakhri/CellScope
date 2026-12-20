@@ -101,7 +101,7 @@ impl CellglassApp {
                         }
                         if self.show_style_popover {
                             let anchor = style_btn.rect.left_bottom();
-                            egui::Area::new(Id::new("style_popover"))
+                            egui::Area::new(Id::unique("style_popover"))
                                 .fixed_pos(Pos2::new((anchor.x - 210.0).max(12.0), anchor.y + 6.0))
                                 .order(egui::Order::Foreground)
                                 .show(ui.ctx(), |ui| {
