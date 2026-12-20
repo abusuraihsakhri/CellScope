@@ -28,7 +28,7 @@ directories = "6.0"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 # Force dx12 + vulkan on Windows so wgpu always has a hardware backend.
-wgpu = { version = "29", features = ["dx12", "vulkan"] }
+wgpu = { version = "31", features = ["dx12", "vulkan"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 eframe = { version = "0.35", default-features = false, features = ["x11", "wayland"] }
