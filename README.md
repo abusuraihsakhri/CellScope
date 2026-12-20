@@ -6,6 +6,10 @@ Explore single-cell RNA sequencing data on Windows or Linux. Open a local H5AD f
 
 ![CellScope displaying the adult human heart UMAP, cell types and counts](Docs/cellscope-workspace.png)
 
+## Downloads
+
+[Windows x64 installer](https://github.com/abusuraihsakhri/CellScope/releases/latest/download/CellScope-setup-x64.exe) · [Portable x64](https://github.com/abusuraihsakhri/CellScope/releases/latest/download/CellScope-windows-x64.zip) · [Portable ARM64](https://github.com/abusuraihsakhri/CellScope/releases/latest/download/CellScope-windows-arm64.zip) · [Linux amd64 installer](https://github.com/abusuraihsakhri/CellScope/releases/latest/download/CellScope-linux-amd64.deb)
+
 ## Installation
 
 Windows packages use an x64 installer or portable x64 and ARM64 ZIP files. For Linux x86-64, use the Debian package on Debian 12 or Ubuntu 22.04 and newer. Check [Releases](https://github.com/abusuraihsakhri/CellScope/releases) for available builds.

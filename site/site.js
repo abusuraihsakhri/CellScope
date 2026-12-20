@@ -25,25 +25,3 @@ for (const view of views) {
     for (const button of views) button.setAttribute('aria-pressed', String(button === view));
   };
 }
-
-async function showPackages() {
-  const repo = 'abusuraihsakhri/CellScope';
-  const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest');
-  if (!response.ok) return;
-  const { assets, tag_name } = await response.json();
-  const names = new Set(assets.map(a => a.name));
-  for (const [platform, file, label] of [
-    ['windows', 'CellScope-windows-arm64.zip', 'Portable ARM64'],
-    ['windows', 'CellScope-windows-x64.zip', 'Portable x64'],
-    ['windows', 'CellScope-setup-x64.exe', 'Windows installer'],
-    ['linux', 'CellScope-linux-amd64.deb', 'Debian / Ubuntu installer']
-  ]) {
-    if (!names.has(file)) continue;
-    const a = document.createElement('a');
-    a.textContent = label + ' ↓';
-    a.href = 'https://github.com/' + repo + '/releases/download/' + encodeURIComponent(tag_name) + '/' + file;
-    document.getElementById(platform).prepend(a);
-    document.querySelector('#download .section-head p').textContent = 'Release ' + tag_name + ' · Choose the package for your computer.';
-  }
-}
-showPackages().catch(() => { /* Keep source and release links available offline. */ });
